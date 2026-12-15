@@ -7,6 +7,13 @@
             <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/EchoServer.java</file>
             <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/ClientConsole.java</file>
             <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/ChatClient.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/AbstractClient.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/AbstractServer.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/ChatIF.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/ConnectionToClient.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/Framework/ConsoleFramework.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/Envelope.java</file>
+            <file>file:/C:/Users/ricaa/OneDrive%20-%20Saskatchewan%20Polytechnic/Documents/NetBeansProjects/COMP258Labs/src/EchoServerFramework/GUIConsole.java</file>
         </group>
     </open-files>
 </project-private>

@@ -44,7 +44,8 @@ public class ClientConsole implements ChatIF
       host = "localhost";
       port = DEFAULT_PORT;
     }
-    ClientConsole chat= new ClientConsole(host, port);
+    String userName = args.length > 2 ? args[2] : "Guest";
+    ClientConsole chat= new ClientConsole(host, port, userName);
     chat.accept();  //Wait for console data
   }
   //Constructors ****************************************************
@@ -55,11 +56,11 @@ public class ClientConsole implements ChatIF
    * @param host The host to connect to.
    * @param port The port to connect on.
    */
-  public ClientConsole(String host, int port) 
+  public ClientConsole(String host, int port, String userName) 
   {
     try 
     {
-      client= new ChatClient(host, port, this);
+      client = new ChatClient(host, port, this, userName);
     } 
     catch(IOException exception) 
     {
@@ -94,6 +95,7 @@ public class ClientConsole implements ChatIF
     {
       System.out.println
         ("Unexpected error while reading from console!");
+      ex.printStackTrace();
     }
   }
 
