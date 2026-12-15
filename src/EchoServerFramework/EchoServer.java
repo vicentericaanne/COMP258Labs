@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class EchoServer extends AbstractServer {
     //Class variables *************************************************
@@ -68,15 +69,46 @@ public class EchoServer extends AbstractServer {
         } else if ("join".equals(command)) {
             String room = env.getArg1();
             client.setInfo("room", room);
-
             clientReply("You are now in " + room, client);
 
         } else if ("pm".equals(command)) {
-            String user = env.getArg1();
-            Object message = env.getArg2();
+            String recipient = env.getArg1();
+            String sender = (String) client.getInfo("userName");
+            String text = "[PM from " + sender + "] " + env.getArg2();
 
-            sendToAClient(message, user);
+            for (Thread thread : getClientConnections()) {
+                ConnectionToClient target = (ConnectionToClient) thread;
 
+                if (recipient.equals(target.getInfo("userName"))) {
+                    clientReply(text, target);
+                    return;
+                }
+            }
+
+            clientReply("User not found: " + recipient, client);
+
+        } else if ("yell".equals(command)) {
+            String sender = (String) client.getInfo("userName");
+            sendToAllClients("[Yell] " + sender + ": " + env.getArg1());
+
+        } else if ("who".equals(command)) {
+            String room = (String) client.getInfo("room");
+            ArrayList<String> users = new ArrayList<>();
+
+            for (Thread thread : getClientConnections()) {
+                ConnectionToClient target = (ConnectionToClient) thread;
+                String name = (String) target.getInfo("userName");
+
+                if (name != null && room != null && room.equals(target.getInfo("room"))) {
+                    users.add(name);
+                }
+            }
+
+            try {
+                client.sendToClient(new Envelope("who", null, users));
+            } catch (IOException ex) {
+                System.out.println("Could not send the room list: " + ex.getMessage());
+            }
         } else if ("#ftpUpload".equals(command)) {
             String fileName = env.getArg1();
             Object data = env.getArg2();

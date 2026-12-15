@@ -4,6 +4,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.InvalidPathException;
+import java.util.ArrayList;
 
 /**
  * This class overrides some of the methods defined in the abstract superclass
@@ -95,6 +96,16 @@ public class ChatClient extends AbstractClient {
                 clientUI.display("Downloaded to: " + destination.toAbsolutePath());
             } catch (IOException | InvalidPathException ex) {
                 clientUI.display("Could not save the download: " + ex.getMessage());
+            }
+            return;
+        }
+        if (msg instanceof Envelope env
+                && "who".equals(env.getCommand())
+                && env.getArg2() instanceof ArrayList<?> users) {
+
+            clientUI.display("Users in your room:");
+            for (Object user : users) {
+                clientUI.display(String.valueOf(user));
             }
             return;
         }
@@ -196,17 +207,54 @@ public class ChatClient extends AbstractClient {
                 }
             }
         } else {
-            Envelope env = null;
-            if (message.indexOf("#join") == 0) {
-                String command = "join";
-                String arg = command.substring(message.indexOf(" "), message.length());
-                arg = arg.trim();
-                env = new Envelope(command, arg, "");
+            String[] parts = message.trim().split("\\s+", 2);
+            String command = parts[0];
+            String argument = parts.length == 2 ? parts[1] : "";
+            Envelope env;
+
+            switch (command) {
+                case "#join":
+                    if (argument.isEmpty()) {
+                        clientUI.display("Usage: #join <room>");
+                        return;
+                    }
+                    env = new Envelope("join", argument);
+                    break;
+
+                case "#pm":
+                    String[] pmParts = argument.split("\\s+", 2);
+                    if (pmParts.length < 2) {
+                        clientUI.display("Usage: #pm <username> <message>");
+                        return;
+                    }
+                    env = new Envelope("pm", pmParts[0], pmParts[1]);
+                    break;
+
+                case "#yell":
+                    if (argument.isEmpty()) {
+                        clientUI.display("Usage: #yell <message>");
+                        return;
+                    }
+                    env = new Envelope("yell", argument);
+                    break;
+
+                case "#who":
+                    if (!argument.isEmpty()) {
+                        clientUI.display("Usage: #who");
+                        return;
+                    }
+                    env = new Envelope("who", null);
+                    break;
+
+                default:
+                    clientUI.display("Unknown command: " + command);
+                    return;
             }
+
             try {
                 sendToServer(env);
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (IOException ex) {
+                clientUI.display("Could not send command: " + ex.getMessage());
             }
         }
     }
