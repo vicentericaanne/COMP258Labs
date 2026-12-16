@@ -18,8 +18,8 @@ public class GUIConsole extends JFrame implements ChatIF {
 
     ChatClient client;
 
-    private JButton closeB = new JButton("Close");
-    private JButton openB = new JButton("Open");
+    private JButton openB = new JButton("Login");
+    private JButton closeB = new JButton("Logoff");
     private JButton sendB = new JButton("Send");
     private JButton quitB = new JButton("Quit");
     private JButton fileListB = new JButton("File List");
